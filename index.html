@@ -285,7 +285,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 24px}
   }
   send('links', 'view');
   document.querySelectorAll('.lk').forEach(function (a) {
-    a.addEventListener('click', function () { send('links', 'optin'); send('links-' + a.getAttribute('data-k'), 'view'); });
+    a.addEventListener('click', function () {
+      send('links', 'optin'); send('links-' + a.getAttribute('data-k'), 'view');
+      /* Meta: which bio button was tapped (custom event; pixel only, sent before the page leaves) */
+      try { if (window.fbq) fbq('trackCustom', 'BioClick', { button: a.getAttribute('data-k') }); } catch (x) {}
+    });
   });
 })();
 </script>
